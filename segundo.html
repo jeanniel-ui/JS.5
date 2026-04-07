@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>JavaScript Project los Negativos 2</h1>
+<h2>Counter</h2>
+
+<a href="index.html">Primera</a>
+<a href="segundo.html">segunda</a>
+<a href="tercera.html">tercera</a>
+<a href="cuarta.html">cuarta</a>
+<a href="quinta.html">Quinta</a>
+
+<p id="count" style="font-size:40px;">0</p>
+<p>Goal: -10</p>
+<p id="status" style="font-weight:bold;"></p>
+
+<button id="btnPlus">+</button>
+<button id="btnMinus">-</button>
+<button id="btnReset">Reset</button>
+<button id="btnSave">Save</button>
+<button id="btnLoad">Load</button>
+
+<script>
+
+// Add event listeners
+document.getElementById("btnPlus").addEventListener("click", increaseCount);
+document.getElementById("btnMinus").addEventListener("click", decreaseCount);
+document.getElementById("btnReset").addEventListener("click", resetCount);
+document.getElementById("btnSave").addEventListener("click", saveCount);
+document.getElementById("btnLoad").addEventListener("click", loadCount);
+
+// Counter
+let count = 0;
+const goal = -10;
+
+// Load on start
+loadCount();
+
+// Update UI
+function updateCount() {
+  document.getElementById("count").innerHTML = count;
+
+  const status = document.getElementById("status");
+
+  if (count <= goal) {
+    status.innerHTML = "llegste al negativo indicado";
+    status.style.color = "purple";
+  } else {
+    status.innerHTML = "";
+  }
+}
+
+// Increase
+function increaseCount() {
+  count++;
+  updateCount();
+}
+
+// Decrease
+function decreaseCount() {
+  count--;
+  updateCount();
+}
+
+// Reset
+function resetCount() {
+  count = 0;
+  updateCount();
+}
+
+// Save
+function saveCount() {
+  localStorage.setItem("count", count);
+}
+
+// Load
+function loadCount() {
+  let saved = localStorage.getItem("count");
+  if (saved !== null) {
+    count = Number(saved);
+  }
+  updateCount();
+}
+
+</script>
+</body>
+</html>

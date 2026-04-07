@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>JavaScript Project</h1>
+<h2>To-Do Ruleta</h2>
+
+<a href="index.html">Primera</a>
+<a href="segundo.html">segunda</a>
+<a href="tercera.html">tercera</a>
+<a href="cuarta.html">cuarta</a>
+<a href="quinta.html">Quinta</a>
+
+<input id="task" placeholder="Nueva tarea">
+<button onclick="addTask()">Add</button>
+<button onclick="pickTask()">Elegir por mí</button>
+
+<ul id="list"></ul>
+
+<button onclick="clearAll()">Clear All</button>
+
+<script>
+// Datos
+let tasks = [];
+let selectedIndex = -1;
+
+loadData();
+
+// Agregar tarea
+function addTask() {
+  const input = document.getElementById("task");
+  const text = input.value.trim();
+  if (!text) return;
+
+  tasks.push({ text, done:false });
+  input.value = "";
+  render();
+  saveData();
+}
+
+// Render lista
+function render() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  tasks.forEach((task, i) => {
+    const li = document.createElement("li");
+    li.textContent = task.text;
+
+    // completada
+    if (task.done) {
+      li.style.textDecoration = "line-through";
+      li.style.color = "gray";
+    }
+
+    // seleccionada por ruleta
+    if (i === selectedIndex) {
+      li.style.background = "white";
+      li.style.fontWeight = "bold";
+      li.style.textDecoration = "line-through";
+    }
+
+    li.onclick = () => toggleDone(i);
+    list.appendChild(li);
+  });
+}
+
+// Marcar completada
+function toggleDone(i) {
+  tasks[i].done = !tasks[i].done;
+  render();
+  saveData();
+}
+
+// Elegir tarea aleatoria
+function pickTask() {
+  const pendientes = tasks
+    .map((t,i) => t.done ? null : i)
+    .filter(i => i !== null);
+
+  if (pendientes.length === 0) return;
+
+  const rand = Math.floor(Math.random() * pendientes.length);
+  selectedIndex = pendientes[rand];
+  render();
+}
+
+// Limpiar todo
+function clearAll() {
+  tasks = [];
+  selectedIndex = -1;
+  render();
+  saveData();
+}
+
+// Guardar
+function saveData() {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+// Cargar
+function loadData() {
+  const saved = localStorage.getItem("tasks");
+  if (saved) tasks = JSON.parse(saved);
+  render();
+}
+</script>
+
+</body>
+</html>

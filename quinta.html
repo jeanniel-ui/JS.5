@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<style>
+input {
+  padding: 8px;
+  width: 260px;
+  margin-bottom: 4px;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+}
+
+input.valid {
+  border-color: green;
+  background: #f0fff0;
+}
+
+input.invalid {
+  border-color: red;
+  background: #fff5f5;
+}
+
+.error {
+  color: red;
+  margin: 0;
+}
+.ok {
+  color: green;
+  margin: 0;
+}
+.field {
+  margin-bottom: 12px;
+}
+</style>
+<body>
+
+<h1>Sign Up Form</h1>
+
+<a href="index.html">Primera</a>
+<a href="segundo.html">segunda</a>
+<a href="tercera.html">tercera</a>
+<a href="cuarta.html">cuarta</a>
+<a href="quinta.html">Quinta</a>
+
+<form id="signupForm">
+
+<div class="field">
+  <label>Name:</label><br>
+  <input id="name" type="text" placeholder="Your name">
+  <p id="nameError" class="error"></p>
+</div>
+
+<div class="field">
+  <label>Email:</label><br>
+  <input id="email" type="text" placeholder="name@example.com">
+  <p id="emailError" class="error"></p>
+</div>
+
+<div class="field">
+  <label>Password:</label><br>
+  <input id="password" type="password" placeholder="Min 8 characters">
+  <p id="passwordError" class="error"></p>
+</div>
+
+<div class="field">
+  <label>Confirm Password:</label><br>
+  <input id="confirm" type="password" placeholder="Repeat password">
+  <p id="confirmError" class="error"></p>
+</div>
+
+<p><button type="submit">Sign Up</button></p>
+
+</form>
+
+<p id="result"></p>
+
+<script>
+const form = document.getElementById("signupForm");
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const passInput = document.getElementById("password");
+const confirmInput = document.getElementById("confirm");
+const nameError = document.getElementById("nameError");
+const emailError = document.getElementById("emailError");
+const passError = document.getElementById("passwordError");
+const confirmError = document.getElementById("confirmError");
+const result = document.getElementById("result");
+
+function showError(el, message) {
+  el.innerHTML = message;
+}
+function clearError(el) {
+  el.innerHTML = "";
+}
+
+function markValid(input){
+  input.classList.remove("invalid");
+  input.classList.add("valid");
+}
+function markInvalid(input){
+  input.classList.remove("valid");
+  input.classList.add("invalid");
+}
+
+function validateName() {
+  let value = nameInput.value.trim();
+  if (value.length < 2) {
+    showError(nameError, "2 letras minimo😁.");
+    markInvalid(nameInput);
+    return false;
+  }
+  clearError(nameError);
+  markValid(nameInput);
+  return true;
+}
+
+function validateEmail() {
+  let value = emailInput.value.trim();
+  if (!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))) {
+    showError(emailError, "un correo coerente(●'◡'●).");
+    markInvalid(emailInput);
+    return false;
+  }
+  clearError(emailError);
+  markValid(emailInput);
+  return true;
+}
+
+function validatePassword() {
+  let value = passInput.value;
+  if (value.length < 8) {
+    showError(passError, "8 letras minimo👌.");
+    markInvalid(passInput);
+    return false;
+  }
+  clearError(passError);
+  markValid(passInput);
+  return true;
+}
+
+function validateConfirm() {
+  let pass = passInput.value;
+  let confirm = confirmInput.value;
+  if (confirm === "") {
+    showError(confirmError, "confirma😊.");
+    markInvalid(confirmInput);
+    return false;
+  }
+  if (confirm !== pass) {
+    showError(confirmError, "no se parece a tu primera contraseña😒.");
+    markInvalid(confirmInput);
+    return false;
+  }
+  clearError(confirmError);
+  markValid(confirmInput);
+  return true;
+}
+
+function validateForm() {
+  let okName = validateName();
+  let okEmail = validateEmail();
+  let okPass = validatePassword();
+  let okConfirm = validateConfirm();
+  return okName && okEmail && okPass && okConfirm;
+}
+
+// Validación en tiempo real
+nameInput.addEventListener("input", validateName);
+emailInput.addEventListener("input", validateEmail);
+passInput.addEventListener("input", validatePassword);
+confirmInput.addEventListener("input", validateConfirm);
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  result.innerHTML = "";
+
+  if (validateForm()) {
+    result.innerHTML = "esta forma es valida!😎";
+    result.className = "ok";
+  } else {
+    result.innerHTML = "Arregla los errores pls✌️.";
+    result.className = "error";
+  }
+});
+</script>
+
+</body>
+</html>

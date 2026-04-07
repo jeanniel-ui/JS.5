@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>JavaScript Project</h1>
+<h2>jueguito de niveles</h2>
+
+<a href="index.html">Primera</a>
+<a href="segundo.html">segunda</a>
+<a href="tercera.html">tercera</a>
+<a href="cuarta.html">cuarta</a>
+<a href="quinta.html">Quinta</a>
+
+
+<p id="count" style="font-size:40px;">0</p>
+
+<p>Meta: <input type="number" id="goalInput" value="20"></p>
+<p>Nivel: <span id="level">1</span></p>
+
+
+<div style="width:300px;height:20px;background:#ddd;margin:auto;border-radius:10px;">
+  <div id="bar" style="height:100%;width:0%;background:green;border-radius:10px;"></div>
+</div>
+
+<button onclick="increaseCount()">+</button>
+<button onclick="decreaseCount()">-</button>
+<button onclick="resetCount()">Reset</button>
+
+<script>
+// Base
+let count = 0;
+
+// Added
+let level = 1;
+let multiplier = 1;
+
+// Update UI
+function updateCount() {
+  document.getElementById("count").innerHTML = count;
+  document.getElementById("level").innerHTML = level;
+
+
+  let goal = Number(document.getElementById("goalInput").value);
+  let percent = Math.min((count / goal) * 100, 100);
+  document.getElementById("bar").style.width = percent + "%";
+
+  // ganaste
+  if (count >= goal * level) {
+    level++;
+    alert("ganaste " + "una galleta ");
+  }
+}
+
+// Increase
+function increaseCount() {
+  count += multiplier;
+  updateCount();
+}
+
+// Decrease
+function decreaseCount() {
+  count--;
+  updateCount();
+}
+
+// Reset
+function resetCount() {
+  count = 0;
+  level = 1;
+  multiplier = 1;
+  updateCount();
+}
+
+updateCount();
+</script>
+
+</body>
+</html>
